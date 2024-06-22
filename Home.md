@@ -3,21 +3,14 @@
 
 This project focuses on the distillation of one or multiple teacher language models into a single student model. The goal is to leverage the knowledge of various teacher models and encapsulate it into a more compact and efficient student model.
 
-### Table of Contents
-
-- [[#Introduction]]
-
-- [[#Getting Started]]
-
-- [[#Prerequisites]]
-
-- [[#Installation]]
-
-- [[#What to do next?]]
-
-- [[#Contributing]]
-
-- [[#License]]
+### Table of Contents 
+- [Introduction](#introduction) 
+- [Getting Started](#getting-started) 
+- [Prerequisites](#prerequisites) 
+- [Installation](#installation) 
+- [What to do next?](#what-to-do-next) 
+- [Contributing](#contributing) 
+- [License](#license)
 
 ### Introduction
 

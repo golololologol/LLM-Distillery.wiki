@@ -14,7 +14,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Configuration.md",
+                "file": "Home.md",
                 "mode": "source",
                 "source": false
               }
@@ -33,7 +33,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Home.md",
+                "file": "Preparing Models.md",
                 "mode": "source",
                 "source": false
               }
@@ -167,17 +167,17 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "cf2c17d0216627de",
+  "active": "efbd37ec13ee6d19",
   "lastOpenFiles": [
-    "LICENSE.md",
-    "Home.md",
     "Configuration.md",
+    "Preparing Models.md",
+    "Home.md",
+    "LICENSE.md",
     "Validation.md",
     "Preparations for the first start.md",
     "Content Ranges.md",
     "Model Training.md",
     "Vocabulary Families.md",
-    "Preparing Models.md",
     "Welcome.md",
     "Data Preparation.md",
     "What to expect during the first start.md",

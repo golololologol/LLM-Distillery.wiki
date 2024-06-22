@@ -13,13 +13,7 @@ This project focuses on the distillation of one or multiple teacher language mod
 
 - [[#Installation]]
 
-- [[#Configuration]]
-
-- [[#Data Preparation]]
-
-- [[#Model Training]]
-
-- [[#Validation]]
+- [[#What to do next?]]
 
 - [[#Contributing]]
 
@@ -69,4 +63,4 @@ Contributions are welcome! Feel free to open issues or submit pull requests.
 
 ### License
 
-This project is licensed under Apache License 2.0. See the [LICENSE](LICENSE) file for more details.
+This project is licensed under Apache License 2.0. See the [LICENSE](https://github.com/golololologol/LLM-distillation/blob/main/LICENSE) file for more details.

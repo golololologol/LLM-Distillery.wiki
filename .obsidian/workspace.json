@@ -9,115 +9,18 @@
         "dimension": 50,
         "children": [
           {
-            "id": "5c025f25e11fbb49",
+            "id": "efbd37ec13ee6d19",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Welcome.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "2e648a2d78abfbf8",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Welcome.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "2f0885ae80013f4c",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Welcome.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "b6904f7098d50606",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Welcome.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "c90765347f90d47d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Welcome.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "6d183b3051adc782",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Welcome.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "4ff08b2d91320c55",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Welcome.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "da22f2a59f575815",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Welcome.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "8fff9bd0c11b5a7d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Preparations for the first start.md",
+                "file": "Configuration.md",
                 "mode": "source",
                 "source": false
               }
             }
           }
-        ],
-        "currentTab": 8
+        ]
       },
       {
         "id": "325d81936a468feb",
@@ -198,6 +101,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "Configuration.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -214,6 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "Configuration.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -235,7 +140,9 @@
             "type": "leaf",
             "state": {
               "type": "outline",
-              "state": {}
+              "state": {
+                "file": "Configuration.md"
+              }
             }
           }
         ],
@@ -256,19 +163,20 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "cf2c17d0216627de",
+  "active": "efbd37ec13ee6d19",
   "lastOpenFiles": [
+    "Home.md",
+    "Validation.md",
+    "Preparations for the first start.md",
+    "LICENSE.md",
     "Content Ranges.md",
     "Model Training.md",
     "Vocabulary Families.md",
-    "Preparations for the first start.md",
     "Preparing Models.md",
     "Welcome.md",
     "Configuration.md",
     "Data Preparation.md",
-    "LICENSE.md",
     "What to expect during the first start.md",
-    "Validation.md",
     "Content.md",
     "Content_ranges.md",
     "().md"

@@ -32,9 +32,9 @@ Configuration is done through a JSON file and command-line arguments. The config
 
   - `context_len | --context_len | -ctx`: Context length to collect and train on.
   
-  - `save_sys_range | --save_sys_range`, 
-   `save_user_range | --save_user_range`, 
-   `save_assistant_range | --save_assistant_range`: 
+  - `save_sys_range | --save_sys_range`, \
+   `save_user_range | --save_user_range`, \
+   `save_assistant_range | --save_assistant_range`: \
    Boolean flags to save specific token ranges within conversations. Its used only with instruct data to collect and train only on the content of the conversation, avoiding the prompt formatting tokens. See [[Content Ranges]] for a more in-depth explanation.
   
   - `crop_distr_to_size | --crop_distr_to_size`: Crop distribution size for token filtering. 

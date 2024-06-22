@@ -31,8 +31,12 @@
             "id": "cf2c17d0216627de",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {}
+              "type": "markdown",
+              "state": {
+                "file": "Home.md",
+                "mode": "source",
+                "source": false
+              }
             }
           }
         ]
@@ -101,7 +105,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Configuration.md",
+                "file": "Home.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +122,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Configuration.md",
+                "file": "Home.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -141,7 +145,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Configuration.md"
+                "file": "Home.md"
               }
             }
           }
@@ -163,18 +167,18 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "efbd37ec13ee6d19",
+  "active": "cf2c17d0216627de",
   "lastOpenFiles": [
+    "LICENSE.md",
     "Home.md",
+    "Configuration.md",
     "Validation.md",
     "Preparations for the first start.md",
-    "LICENSE.md",
     "Content Ranges.md",
     "Model Training.md",
     "Vocabulary Families.md",
     "Preparing Models.md",
     "Welcome.md",
-    "Configuration.md",
     "Data Preparation.md",
     "What to expect during the first start.md",
     "Content.md",

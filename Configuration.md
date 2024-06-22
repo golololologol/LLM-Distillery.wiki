@@ -41,7 +41,7 @@ Configuration is done through a JSON file and command-line arguments. The config
    A very rudimentary way to avoid training on tokens that aren't in the student's vocab. Its applied as: `distributions[:, :crop_distr_to_size]`, where the first dimension is for tokens, and the second for logits. 
    **MAKE SURE TO SET IT CORRECTLY, IT IS A VERY IMPORTANT PARAMETER**, its supposed to be set to the base-model's vocabulary size.
   
-  - `enable_topK | --enable_topK`: Enable and top-K sampling for collecting and training.
+  - `enable_topK | --enable_topK`: Enable top-K sampling for collecting and training.
   
   - `save_topK | --save_topK | -topk`: Configure top-K sampling for collecting and training. Slashes storage requirements enormously, without it, 1000 2048-token long samples take up ~100gb of storage at vocabulary size of 32000, but with top-K at 200, this goes down to only ~1.4gb.
   

@@ -14,7 +14,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Home.md",
+                "file": "Vocabulary Families.md",
                 "mode": "source",
                 "source": false
               }
@@ -105,7 +105,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Home.md",
+                "file": "Vocabulary Families.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -122,7 +122,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Home.md",
+                "file": "Vocabulary Families.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -145,7 +145,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Home.md"
+                "file": "Vocabulary Families.md"
               }
             }
           }
@@ -169,17 +169,17 @@
   },
   "active": "efbd37ec13ee6d19",
   "lastOpenFiles": [
-    "Configuration.md",
     "Preparing Models.md",
-    "Home.md",
-    "LICENSE.md",
     "Validation.md",
     "Preparations for the first start.md",
-    "Content Ranges.md",
     "Model Training.md",
-    "Vocabulary Families.md",
-    "Welcome.md",
     "Data Preparation.md",
+    "Configuration.md",
+    "Content Ranges.md",
+    "Home.md",
+    "Vocabulary Families.md",
+    "LICENSE.md",
+    "Welcome.md",
     "What to expect during the first start.md",
     "Content.md",
     "Content_ranges.md",

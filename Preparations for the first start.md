@@ -5,7 +5,7 @@ Here's key steps to make sure everything launches smoothly:
 
 2. Make sure your main dataset and validation dataset are structured with the correct format accepted by the pipeline: [[Data Preparation]]
 
-3. Prepare all the models according to this chapter: [[Preparing Models]]
+3. Prepare all the models according to this page: [[Preparing Models]]
 
 4. And, this should be it, you're ready to start distillation by launching `collect_and_finetune.py`
 

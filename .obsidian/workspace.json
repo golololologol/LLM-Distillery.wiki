@@ -33,7 +33,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Preparations for the first start.md",
+                "file": "Home.md",
                 "mode": "source",
                 "source": false
               }
@@ -105,7 +105,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Preparations for the first start.md",
+                "file": "Home.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -122,7 +122,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Preparations for the first start.md",
+                "file": "Home.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -145,7 +145,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Preparations for the first start.md"
+                "file": "Home.md"
               }
             }
           }
@@ -169,12 +169,12 @@
   },
   "active": "cf2c17d0216627de",
   "lastOpenFiles": [
+    "Preparations for the first start.md",
     "Configuration.md",
     "Preparing Models.md",
     "Home.md",
     "Vocabulary Families.md",
     "Validation.md",
-    "Preparations for the first start.md",
     "Model Training.md",
     "Data Preparation.md",
     "Content Ranges.md",

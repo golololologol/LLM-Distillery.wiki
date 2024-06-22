@@ -1,7 +1,7 @@
 # LLM Distillation Wiki
 
 
-This project focuses on the distillation of one or multiple teacher language models into a single student model. The goal is to leverage the knowledge of various teacher models and encapsulate it into a more compact and efficient student model.
+This project focuses on distillation of one or multiple teacher language models into a single student model. The goal is to leverage the knowledge of various teacher models and encapsulate it into a more compact and efficient student model.
 
 
 ## Table of Contents 

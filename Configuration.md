@@ -3,7 +3,7 @@ Configuration is done through a JSON file and command-line arguments. The config
 
 (`config arg | command-line arg | shortened command-line arg`)
 
-# Paths:
+# Paths
 
   - `cache_folder | --cache_folder | -c`: Directory for cache storage. Ideally should be an empty folder.
   
@@ -16,19 +16,19 @@ Configuration is done through a JSON file and command-line arguments. The config
   - `student_path | --student_path | -s`: Path to the student model.
 
 
-# Cache Settings:
+# Cache Settings
 
   - `max_cache_size_gb | --max_cache_size_gb | -maxgb`: Maximum cache size in GB. Used to keep the main h5 dataset under this limit, and use chunked collection+training when the calculated size of the collected h5 dataset is over this limit. Only tracks the main h5 dataset's size, any misc. files/states are not counted, so be mindful of that.
 
 
-# Pipeline Settings:
+# Pipeline Settings
 
   - `ignore_model_type | --ignore_model_type`: If True, will let completion teachers collect instruct data, and instruct teachers completion data. Use at your own discretion.
   
   - `rebase_dataset | --rebase_dataset`: Rebase the dataset without safety checks. Overwrites ***all*** metadata in the h5 dataset, so be very careful to use the *Exact* same text dataset as the one used for its collection. Intended use is to update the dataset to a newer version of the pipeline, after some breaking changes were implemented.
 
 
-# Model Settings:
+# Model Settings
 
   - `context_len | --context_len | -ctx`: Context length to collect and train on.
   
@@ -48,7 +48,7 @@ Configuration is done through a JSON file and command-line arguments. The config
   - `device | --device`: Main device for any single-device tensor shenanigans (`cuda:0`...)
 
 
-# Collection Settings:
+# Collection Settings
 
   - `num_inference_workers | --num_inference_workers | -niw`: Number of inference workers for parallel collection. Use if you have enough VRAM.  ***Note: it can't handle more than 3 inference workers due to multiprocessing being a rapscallion, else it just hangs indefinitely***
   
@@ -57,7 +57,7 @@ Configuration is done through a JSON file and command-line arguments. The config
   - `encourage_eos | --encourage_eos`: Encourage end-of-sequence tokens at the ends of turns by modifying the collected data.  *Note: This setting changes the collected data, so be mindful of using it, in the worst case you'll have to recollect all data.*
 
 
-# Training Settings:
+# Training Settings
 
   - `num_epochs | --num_epochs | -ne`: Number of training epochs.
   
@@ -102,7 +102,7 @@ Configuration is done through a JSON file and command-line arguments. The config
   - `wandb_comment | --wandb_comment | -wdb`: A comment for Weights and Biases logging. (`{comment} ModelName lr(lr) (Date/Time)`)
 
 
-# Student Settings:
+# Student Settings
 
   - `freeze_layers | --freeze_layers | -fl`: Layers to freeze during training. Uses a list of strings for layer names to freeze: `[".block_sparse_moe.gate", ...]`
   

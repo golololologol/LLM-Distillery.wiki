@@ -35,7 +35,7 @@ git clone https://github.com/golololologol/LLM-distillation
 cd LLM-Distillation
 ```
 
-Inside the folder, run `open_venv.bat` for Windows
+Inside the folder, run `open_venv.bat` for Windows\
 For Linux:
 ```sh
 chmod +x open_venv.sh

@@ -3,7 +3,7 @@ The pipeline expects a custom dataset format, all to ensure that you actually fe
 So the dataset format that it expects goes like this:
 `{"init": "Some system message", "conversations": [{"from": "human", "value": "user said hi"}, {"from": "gpt", "value": "AI said hi in return"}, {"from": "human", "value": "user says some verbal war crimes"}], "source": "aaa_dataset", "tags": []}`
 
-`{"init": "", "conversations": [{"from": "human", "value": "Some completion slop"}], "source": "completion_dataset", "tags": ["completion"]}` *For completion it doesn't matter **from** who the turn was*
+`{"init": "", "conversations": [{"from": "human", "value": "Some completion slop"}], "source": "completion_dataset", "tags": ["completion"]}` *For completion it doesn't matter `from` who the turn was*
 
 Now's the breakdown:
 `init`: The system message to use for this conversation. Can be blank.
@@ -17,3 +17,6 @@ Now's the breakdown:
 Currently only one tag is in use: `"completion"`.
 By default, without it, each conversation is treated as if its instruct.
 `"completion"` makes so that the conversation will be treated as completion, and won't have prompt formatting added to it, and won't have the system message appended.
+
+
+**Check out `utils/dataset_converter.py` which might already contain a function for you to convert your dataset to the appropriate format.**

@@ -99,6 +99,8 @@ Configuration is done through a JSON file and command-line arguments. The config
   
   - `save_final_state | --save_final_state`: Save the final model state after training. **Can consume enormous amounts of storage and RAM**.
   
+  - `use_flash_attn_2| --use_flash_attn_2 | -fa2`: Whether to use [Flash Attention 2](https://github.com/Dao-AILab/flash-attention), or default to [sdpa](https://pytorch.org/docs/master/generated/torch.nn.functional.scaled_dot_product_attention.html)
+  
   - `wandb_comment | --wandb_comment | -wdb`: A comment for Weights and Biases logging. (`{comment} ModelName lr(lr) (Date/Time)`)
 
 

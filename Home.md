@@ -1,11 +1,10 @@
 # LLM Distillation Wiki
 
 
-This project focuses on distillation of one or multiple teacher language models into a single student model. The goal is to leverage the knowledge of various teacher models and encapsulate it into a more compact and efficient student model.
+This project focuses on distillation of one or multiple teacher language models into a single student model. The goal is to collect general knowledge of various teacher models and encapsulate it into a more compact and efficient student model.
 
 
 ## Table of Contents 
-- [Introduction](#introduction) 
 - [Getting Started](#getting-started) 
 - [Prerequisites](#prerequisites) 
 - [Installation](#installation) 
@@ -14,45 +13,66 @@ This project focuses on distillation of one or multiple teacher language models 
 - [License](#license)
 
 
-## Introduction
-
-Model distillation is a technique where a smaller, student model learns to mimic the behavior of larger, teacher models. This process helps in creating models that are lightweight and fast without significant loss of accuracy. This project allows you to distill multiple teacher models into one student model, making it versatile for various applications.
-
-
 ## Getting Started
 
 ### Prerequisites
 
 Before you start, ensure you have the following installed:
 
-- Python 3.10+ (recommended is 3.10.11)
-- NVIDIA CUDA Toolkit 12.1
-
+- Python 3.10+ (pipeline was developed on 3.10.11):
+  https://www.python.org/downloads/
+  
+- NVIDIA CUDA Toolkit 11.8+:
+  [11.8](https://developer.nvidia.com/cuda-11-8-0-download-archive), [12.1](https://developer.nvidia.com/cuda-12-1-0-download-archive)
 
 ### Installation
 
 Clone the repository:
 
 ```sh
-
-git clone https://github.com/yourusername/LLM-Distillation.git
+git clone https://github.com/golololologol/LLM-distillation
 
 cd LLM-Distillation
-
 ```
 
-Install the required packages:
-
+Inside the folder, run `open_venv.bat` for Windows
+For Linux:
 ```sh
+chmod +x open_venv.sh
+./open_venv.sh
+```
 
+This will create a virtual environment, and will keep the activated venv open for you to manually install the following packages into it:
+
+- PyTorch 2.2.0+ (2.2.0 is recommended):
+  [2.2.0](https://pytorch.org/get-started/previous-versions/#v220), [newest](https://pytorch.org/get-started/locally/#start-locally)
+  
+- Exllamav2 0.0.19+:
+  Choose the correct version for your particular setup of CUDA Toolkit, PyTorch, Python, and OS
+  https://github.com/turboderp/exllamav2/releases
+
+- bitsandbytes 0.41.2.post2+:
+  For Linux, you can skip this step, and get to the next one straight away.
+  For Windows, manually install `bitsandbytes 0.41.2.post2` from [here](https://github.com/jllllll/bitsandbytes-windows-webui/releases/tag/wheels)
+```sh
+pip install https://github.com/jllllll/bitsandbytes-windows-webui/releases/download/wheels/bitsandbytes-0.41.2.post2-py3-none-win_amd64.whl
+```
+
+- Flash Attention 2 2.5.9.post1+:
+  Installation of it can take 30+ minutes, so be prepared to wait
+```sh
+pip install flash-attn --no-build-isolation
+```
+
+Now finally, install all other necessary packages into the venv:
+```sh
 pip install -r requirements.txt
-
 ```
 
 
 ## What to do next?
 
-Next, check out this page to prepare everything for your first distillation run: [[Preparations for the first start]]
+Check out this page to prepare everything for your first distillation run: [[Preparations for the first start]]
 
 
 ## Contributing

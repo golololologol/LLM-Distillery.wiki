@@ -58,7 +58,7 @@ This will create a virtual environment, and will keep the activated venv open fo
 pip install https://github.com/jllllll/bitsandbytes-windows-webui/releases/download/wheels/bitsandbytes-0.41.2.post2-py3-none-win_amd64.whl
 ```
 
-- Flash Attention 2 2.5.9.post1+:
+- Flash Attention 2 2.5.9.post1+:\
   Installation of it can take 30+ minutes, so be prepared to wait
 ```sh
 pip install flash-attn --no-build-isolation

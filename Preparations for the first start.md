@@ -2,9 +2,8 @@
 Here's key steps to make sure everything launches smoothly:
 
 1. Set ***ALL*** arguments in the config correctly, the most important ones are:
-   Paths to everything.
+   `Paths` to everything.
    `max_cache_size_gb` - set it according to how much storage you can shell out for the main h5 dataset.
-   `max_memory` - ***make sure*** to set the max memory to use per GPU, and make it contain correct amount of GPU entries according to your setup, and do not delete the `cpu` entry.
    `crop_distr_to_size` - set it to the vocabulary size of the base model used in teachers.
    If anything isn't done as it should, ***it'll crash***. But overall they all are pretty important, else they wouldn't be provided. Take a look at [[Configuration]] for more info.
 
@@ -20,7 +19,7 @@ At the very first start of the pipeline, it'll do multiple things:
 
 1. Create the necessary folder structure in the `cache` folder that you've specified, its pretty advisable to specify an empty folder, else some unexpected behaviors may arise.
 
-2. As the collection of data is done with ExllamaV2, all the models need to be in `.safetensors` file format, and not just `.pt`/`.bin`, so it will try to convert all the models to the correct format automatically by creating a new folder with the model's name + `_safetensors`, then will convert all model's files, and after that's done, will delete the original model.  ***Note: there may be some crashes due to permission errors during the final deletion step, in that case you should delete the original model yourself***.
+2. As the collection of data is done with ExllamaV2, all the models need to be in `.safetensors` file format, and not just `.pt`/`.bin`, so it will try to convert all the models to the correct format automatically by creating a new folder with the model's name + `_safetensors`, then will convert all model's files, and after that's done, will delete the original model.
 
 3. Next after all models are under the correct file format, it'll prompt you for a couple things: the model's pipeline config, and the prompt format for this model.  ***Both will be saved to the model's folder to not have to input them on every restart***.
 

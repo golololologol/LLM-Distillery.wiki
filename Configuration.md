@@ -27,6 +27,8 @@ Configuration is done through a JSON file and command-line arguments. The config
   
   - `rebase_dataset | --rebase_dataset`: Rebase the dataset without safety checks. Overwrites ***all*** metadata in the h5 dataset, so be very careful to use the *Exact* same text dataset as the one used for its collection. Intended use is to update the dataset to a newer version of the pipeline, after some breaking changes were implemented.
 
+  - `use_teachers | --use_teachers`: Whether to use teachers for distillation. Useful when you downloaded the dataset from the internet and want to distill using it, but don't have the teachers it was collected with on disk.
+
 
 # Model Settings
 
@@ -39,7 +41,7 @@ Configuration is done through a JSON file and command-line arguments. The config
   
   - `crop_distr_to_size | --crop_distr_to_size`: Crop distribution size for token filtering. 
    A very rudimentary way to avoid training on tokens that aren't in the student's vocab. Its applied as: `distributions[:, :crop_distr_to_size]`, where the first dimension is for tokens, and the second for logits. 
-   **MAKE SURE TO SET IT CORRECTLY, IT IS A VERY IMPORTANT PARAMETER**, its supposed to be set to the base-model's vocabulary size.
+   **MAKE SURE TO SET IT CORRECTLY, IT IS A VERY IMPORTANT PARAMETER**, its supposed to be set to the base-model's vocabulary size, which you can check using [this](https://github.com/golololologol/LLM_info_lookup).
   
   - `enable_topK | --enable_topK`: Enable top-K sampling for collecting and training.
   
@@ -53,8 +55,6 @@ Configuration is done through a JSON file and command-line arguments. The config
   - `num_inference_workers | --num_inference_workers | -niw`: Number of inference workers for parallel collection. Use if you have enough VRAM.  ***Note: it can't handle more than 3 inference workers due to multiprocessing being a rapscallion, else it just hangs indefinitely***
   
   - `reserve_vram | --reserve_vram`: Amount of VRAM to reserve per gpu during collection, will try to keep that much memory in gb free for each gpu. (`[4, 0.5]` for 4gb reserved on first gpu, and 0.5gb on the second)
-  
-  - `encourage_eos | --encourage_eos`: Encourage end-of-sequence tokens at the ends of turns by modifying the collected data.  *Note: This setting changes the collected data, so be mindful of using it, in the worst case you'll have to recollect all data.*
 
 
 # Training Settings
@@ -93,11 +93,11 @@ Configuration is done through a JSON file and command-line arguments. The config
   
   - `device_map | --device_map`: Device mapping strategy. Currently supports any device map provided by HF accelerate: `balanced, balanced_low_0,...`, and `custom` for our custom splitting strategy, also giving you the ability to set how many layers you want on the first GPU with `num_gpu0_layers`.
   
-  - `max_memory | --max_memory`: Maximum memory allocation for each device. Must be formatted as a json object, an example is provided within the `config.json` in the repo. **Make sure to edit it accordingly to the amount of GPUs you have**.
+  - `max_memory | --max_memory`: Maximum memory allocation for each device. Must be formatted as a json object, an example is provided within the `config.json` in the repo.
   
   - `multi_gpu | --multi_gpu`: Enable multi-GPU training.
   
-  - `save_final_state | --save_final_state`: Save the final model state after training. **Can consume enormous amounts of storage and RAM**.
+  - `save_final_state | --save_final_state`: Save the final model and optimizer state after training. **Can consume enormous amounts of storage and RAM**.
   
   - `use_flash_attn_2| --use_flash_attn_2 | -fa2`: Whether to use [Flash Attention 2](https://github.com/Dao-AILab/flash-attention), or default to [sdpa](https://pytorch.org/docs/master/generated/torch.nn.functional.scaled_dot_product_attention.html)
   

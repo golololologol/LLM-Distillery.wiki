@@ -1,3 +1,4 @@
+
 Validation is performed at specified intervals with `validate_every_n_epochs` to monitor the performance of the student model. 
 
 The validation dataset is a separate dataset specifically for validation, and undergoes same pre-processing as the training dataset, except the order of the samples in it will be strictly sorted by length so as to give a slight performance boost with more efficient batch padding, this does not affect the measured performance in any way.

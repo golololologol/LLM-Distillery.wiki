@@ -22,7 +22,7 @@ So, what to do? Answer: Content ranges!
 
 Using them, we can crop out all the un-aligned tokens, so when the time comes to loss calculations, the content of the conversations are directly comparable tensors.
 
-Pipeline identifies the start and end indexes of the content for the turn, in accordance to python slicing: `[startID, endID)` (start id is inclusive, end id is exclusive). It does that by:
+Pipeline identifies the start and end indexes of the content for the turn, in accordance to python slicing: `[startID, endID)` (start id is inclusive, end id is exclusive). It does that by:\
 Tokenizing each turn delimiter separately (`USER_START, SYS_END, etc...`), and tokenizing each sample's text without any prompt formatting, to avoid prompt format and content tokens being fuzed into one.
 
 And during tokenization, it keeps meticulous track of how many tokens are already in the tokenized sample, and creates content ranges using this simplified example in code:
@@ -65,17 +65,17 @@ assistant_start = ["Assistant", ":", "\n"]
 assistant_end = ["\n"]
 ```
 
-Content ranges:
-We see that the User's turn start has 3 tokens, and as the models predict text one token *ahead* of the current one, we'll need to subtract 1 from the start of User's range:
+Content ranges:\
+We see that the User's turn start has 3 tokens, and as the models predict text one token *ahead* of the current one, we'll need to subtract 1 from the start of User's range:\
 `content_ranges = [(2, ?)]` (Reminder that python's slicing is 0-index based, so index 2 points to the token `"\n"` in text)
 
-Now, we know where the model starts predicting the content text, but where does it stop? Lets figure out:
-We know the start of the prediction for content tokens, now, the content itself is 2 tokens long, we add those together, but it points to the index 4, and with python's slicing the last index is *exclusive*, meaning if we were to slice the text using the range `(2, 4)`, we would actually collect the distributions for only 1 content token, that being `Hi`. So we need to add 1 to the end index to account for that:
+Now, we know where the model starts predicting the content text, but where does it stop? Lets figure out:\
+We know the start of the prediction for content tokens, now, the content itself is 2 tokens long, we add those together, but it points to the index 4, and with python's slicing the last index is *exclusive*, meaning if we were to slice the text using the range `(2, 4)`, we would actually collect the distributions for only 1 content token, that being `Hi`. So we need to add 1 to the end index to account for that:\
 `content_ranges = [(2, 5)]`
 
-Do the same thing for the assistant's turn, and we get:
-`content_ranges = [(2, 5), (7, 10)]`
-And just to see what they represent, lets use them to slice the text to get the content tokens:
+Do the same thing for the assistant's turn, and we get:\
+`content_ranges = [(2, 5), (7, 10)]`\
+And just to see what they represent, lets use them to slice the text to get the content tokens:\
 `content_tokens = [["\n", "Hi"], ["\n", "Hi"]]` (reminder, models predict one token *ahead*)
 
  Hooray! We now have the content ranges that can be applied to the collected logits for the full sample, to get the **Content Logits**, which will be cross-comparable with other Content Logits collected on this sample, using any other prompt format!

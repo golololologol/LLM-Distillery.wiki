@@ -61,6 +61,7 @@ pip install https://github.com/jllllll/bitsandbytes-windows-webui/releases/downl
 - Flash Attention 2 2.5.9.post1+:\
   Installation of it can take 30+ minutes, so be prepared to wait
 ```sh
+pip install wheel
 pip install flash-attn --no-build-isolation
 ```
 

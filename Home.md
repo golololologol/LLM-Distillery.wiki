@@ -35,7 +35,7 @@ git clone https://github.com/golololologol/LLM-Distillery
 cd LLM-Distillery
 ```
 
-Inside the folder, run `open_venv.bat` for Windows
+Inside the folder, run `open_venv.bat` for Windows\
 For Linux:
 ```sh
 chmod +x open_venv.sh

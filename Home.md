@@ -51,14 +51,15 @@ This will create a virtual environment, and will keep the activated venv open fo
   Choose the correct version for your particular setup of CUDA Toolkit, PyTorch, Python, and OS\
   https://github.com/turboderp/exllamav2/releases
 
-- bitsandbytes 0.41.3+:\
+- bitsandbytes 0.41.3+ (0.45.1 is recommended):\
   For Linux, you can skip this step, and get to the next one straight away.\
   For Windows, manually install `bitsandbytes 0.45.1`+ from [here](https://github.com/bitsandbytes-foundation/bitsandbytes/releases/tag/continuous-release_main) using the following command:
 ```sh
-https://github.com/bitsandbytes-foundation/bitsandbytes/releases/download/continuous-release_main/bitsandbytes-0.45.1-py3-none-win_amd64.whl
+pip install --no-deps https://github.com/bitsandbytes-foundation/bitsandbytes/releases/download/continuous-release_main/bitsandbytes-0.45.1-py3-none-win_amd64.whl
 ```
 
-- Flash Attention 2 2.5.2+:\
+- Flash Attention 2 2.4.2+ (2.5.2 is recommended):\
+If you have python not 3.10.x, then lurk through [here](https://github.com/bdashore3/flash-attention/releases) to find a fitting wheel.
 ```sh
 pip install https://github.com/bdashore3/flash-attention/releases/download/v2.5.2/flash_attn-2.5.2+cu122torch2.2.0cxx11abiFALSE-cp310-cp310-win_amd64.whl
 ```

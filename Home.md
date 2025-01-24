@@ -19,7 +19,7 @@ This project focuses on distillation of one or multiple teacher language models 
 
 Before you start, ensure you have the following installed:
 
-- Python 3.10+ (pipeline was developed on 3.10.11):\
+- Python 3.10+ (pipeline is being developed on [3.10.11](https://www.python.org/downloads/release/python-31011/)):\
   https://www.python.org/downloads/
   
 - NVIDIA CUDA Toolkit 11.8+:\
@@ -47,22 +47,20 @@ This will create a virtual environment, and will keep the activated venv open fo
 - PyTorch 2.2.0+ (2.2.0 is recommended):\
   [2.2.0](https://pytorch.org/get-started/previous-versions/#v220), [newest](https://pytorch.org/get-started/locally/#start-locally)
   
-- Exllamav2 0.0.19+:\
+- Exllamav2 0.0.19+ (0.2.7 is recommended):\
   Choose the correct version for your particular setup of CUDA Toolkit, PyTorch, Python, and OS\
   https://github.com/turboderp/exllamav2/releases
 
-- bitsandbytes 0.41.2.post2+:\
+- bitsandbytes 0.41.3+:\
   For Linux, you can skip this step, and get to the next one straight away.\
-  For Windows, manually install `bitsandbytes 0.41.2.post2` from [here](https://github.com/jllllll/bitsandbytes-windows-webui/releases/tag/wheels) using the following command:
+  For Windows, manually install `bitsandbytes 0.45.1`+ from [here](https://github.com/bitsandbytes-foundation/bitsandbytes/releases/tag/continuous-release_main) using the following command:
 ```sh
-pip install https://github.com/jllllll/bitsandbytes-windows-webui/releases/download/wheels/bitsandbytes-0.41.2.post2-py3-none-win_amd64.whl
+https://github.com/bitsandbytes-foundation/bitsandbytes/releases/download/continuous-release_main/bitsandbytes-0.45.1-py3-none-win_amd64.whl
 ```
 
-- Flash Attention 2 2.5.9.post1+:\
-  Installation of it can take 30+ minutes, so be prepared to wait
+- Flash Attention 2 2.5.2+:\
 ```sh
-pip install wheel
-pip install flash-attn --no-build-isolation
+pip install https://github.com/bdashore3/flash-attention/releases/download/v2.5.2/flash_attn-2.5.2+cu122torch2.2.0cxx11abiFALSE-cp310-cp310-win_amd64.whl
 ```
 
 Now finally, install all other necessary packages into the venv:

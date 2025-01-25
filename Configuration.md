@@ -77,13 +77,13 @@ Configuration is done through a JSON file and command-line arguments. The config
   
   - `alpha | --alpha`: Weighting factor for weighted losses. I suppose the code behind what this parameter controls will change quite a bit in the future, but currently its used like this: `weights = ((kl_div_per_token / kl_div_per_token.max()) + 1).pow(alpha)`
   
-  - `lr_scheduler | --lr_scheduler`: Learning rate scheduler name, the pipeline offers a custom implementation of [Warmup Stable Decay learning rate scheduler from MiniCPM](https://arxiv.org/pdf/2404.06395), and any other lr scheduler from Transformer's `get_scheduler()` function, like: `cosine, linear, constant, ...`
+  - `lr_scheduler | --lr_scheduler`: Learning rate scheduler name, the pipeline offers a custom implementation of [Warmup Stable Decay learning rate scheduler from MiniCPM](https://arxiv.org/pdf/2404.06395) under `wsd` name, and any other lr scheduler from Transformer's `get_scheduler()` function, like: `cosine, linear, constant, ...`
   
   - `optimizer | --optimizer`: Optimizer name, currently available ones are: `adam, adamw, adamw8bit, adamw32bit, paged_adamw, paged_adamw8bit, paged_adamw32bit, sgd, rmsprop, rmsprop8bit, rmsprop32bit, adagrad`
   
   - `data_order | --data_order`: Order of samples during training. `shuffle` - randomizes order of samples every epoch. `sorted` - sort the data by length of samples, can be useful to diagnose OOM errors. `native` - same order of samples as in the text dataset.
   
-  - `training_precision | --training_precision`: Training precision: `fp32`, `fp16`, `bf16` (*also supports bnb's `4bit` and `8bit`, but they are a very buggy at the moment, use at your own discretion*)
+  - `training_precision | --training_precision`: Training precision: `fp32`, `fp16`, `bf16`, `8bit` and `4bit` - it has nf4 quantization, double quant is true
   
   - `validate_every_n_epochs | --validate_every_n_epochs`: Validation frequency measured in epochs to scale with your dataset, accepts floating point numbers like `0.1`, this will do 10 validation steps every epoch, etc..
   

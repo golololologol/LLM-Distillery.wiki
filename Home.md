@@ -59,7 +59,7 @@ pip install --no-deps https://github.com/bitsandbytes-foundation/bitsandbytes/re
 ```
 
 - Flash Attention 2 2.4.2+ (2.5.2 is recommended):\
-If you have python not 3.10.x, then lurk through [here](https://github.com/bdashore3/flash-attention/releases) to find a fitting wheel.
+If you have python not 3.10.x or cuda toolkit not 12.2 or torch not 2.2.0, then lurk through [here](https://github.com/bdashore3/flash-attention/releases) to find a fitting wheel.
 ```sh
 pip install https://github.com/bdashore3/flash-attention/releases/download/v2.5.2/flash_attn-2.5.2+cu122torch2.2.0cxx11abiFALSE-cp310-cp310-win_amd64.whl
 ```

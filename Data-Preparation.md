@@ -1,23 +1,58 @@
 
-The pipeline expects a custom dataset format, all to ensure that you actually feed it standardized datasets, and to save me the headache of trying to account for every dataset format implicitly within the code.
 
-So the dataset format that it expects goes like this:\
-`{"init": "Some system message", "conversations": [{"from": "human", "value": "user said hi"}, {"from": "gpt", "value": "AI said hi in return"}, {"from": "human", "value": "user says some verbal war crimes"}], "source": "aaa_dataset", "tags": []}`
+## Data Preparation 
 
-`{"init": "", "conversations": [{"from": "human", "value": "Some completion slop"}], "source": "completion_dataset", "tags": ["completion"]}` *For completion it doesn't matter `from` who the turn was*
+The pipeline requires that your datasets adhere to a custom format. This standardization ensures consistent processing and simplifies the pipeline logic by reducing the need to handle multiple dataset formats.
 
-Now's the breakdown:\
-`init`: The system message to use for this conversation. Can be blank.
+### Expected Dataset Format
 
-`conversations`: Turns of the conversation as a list of json objects, each object must contain a `from` field with either `human` or `gpt` as the value, and a `value` field with the text of the turn itself. For the sample to be treaded as completion, you must include a `completion` tag in the tags list for that sample.
+Each dataset entry should be a JSON object with the following structure:
 
-`source`: The name of the dataset this conversation came from, currently unused within the pipeline, but can be pretty useful for filtering out datasets if you've included multiple within one.
+```json
+{
+  "init": "Some system message",
+  "conversations": [
+    {"from": "human", "value": "User said hi"},
+    {"from": "gpt", "value": "AI said hi in return"},
+    {"from": "human", "value": "User makes a strong statement"}
+  ],
+  "source": "aaa_dataset",
+  "tags": []
+}
+```
 
-`tags`: Tags for this conversation, they are ***IMPORTANT*** as they are used to determine if the conversation should be treaded as completion or instruct.
+For completion tasks, you can use a simplified format where the role specified in `from` is not critical:
 
-Currently only one tag is in use: `"completion"`.\
-By default, without it, each conversation is treated as if its instruct.\
-`"completion"` makes so that the conversation will be treated as completion, and won't have prompt formatting added to it, and won't have the system message appended even if there is one.
+```json
+{
+  "init": "",
+  "conversations": [
+    {"from": "human", "value": "Some completion text"}
+  ],
+  "source": "completion_dataset",
+  "tags": ["completion"]
+}
+```
 
+### Field Descriptions
 
-**Check out `utils/dataset_converter.py` which might already contain a function for you to convert your dataset to the appropriate format.**
+- **init**:  
+  This field holds the system message that sets the context for the conversation. It can be an empty string if no system prompt is needed.
+
+- **conversations**:  
+  A list of conversation turns. Each turn is a JSON object that must include:
+  - **from**: Indicates the speaker, which should be either `"human"` or `"gpt"`.
+  - **value**: Contains the actual text of the conversation turn.  
+  *Note:* For completion tasks, the speaker information in this field does not affect processing; simply include the `"completion"` tag in the tags list.
+
+- **source**:  
+  The name or identifier of the dataset from which the conversation originates. This field is currently not used within the pipeline, but it can be very useful for filtering or referencing datasets when multiple sources are involved.
+
+- **tags**:  
+  Tags provide additional metadata that determine how the conversation is processed:
+  - Without any tags, conversations are treated as *instruct*-based.
+  - Including the `"completion"` tag signals that the conversation should be processed as a completion task. In this mode, the conversation will not have extra prompt formatting added, nor will the system message be appended, even if provided.
+
+### Additional Resources
+
+For added convenience, take a look at the [`utils/dataset_converter.py`](utils/dataset_converter.py) file. It may already include a function to convert your existing dataset into the required format. 

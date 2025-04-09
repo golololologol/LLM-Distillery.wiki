@@ -18,9 +18,9 @@ This project focuses on distillation of one or multiple teacher language models 
 
 Choose the guide below that applies to your system:
 
-- **For Linux:** Follow the [Installation on Linux](Installation-Linux.md) page.
-- **For Windows:** Follow the [Installation on Windows](Installation-Windows.md) page.
-- **For WSL:** Follow the [Installation on WSL](Installation-WSL.md) page.
+- **For Linux:** Follow the [[Installation on Linux]] page.
+- **For Windows:** Follow the [[Installation on Windows]] page.
+- **For WSL:** Follow the [[Installation on WSL]] page.
 
 
 ## What to do next?
